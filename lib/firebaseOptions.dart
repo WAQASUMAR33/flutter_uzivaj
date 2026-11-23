@@ -58,6 +58,6 @@ class DefaultFirebaseOptions {
     messagingSenderId: '995140505639',
     projectId: 'rapidtechpro-6e103',
     storageBucket: 'rapidtechpro-6e103.firebasestorage.app',
-    iosBundleId: 'com.example.juggaad',
+    iosBundleId: 'com.uzivaj.uzvajApp',
   );
 }
