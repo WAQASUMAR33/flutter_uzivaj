@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:country_picker/country_picker.dart';
+import 'package:provider/provider.dart';
+import '/providers/login_provider.dart';
+import '/screens/login.dart';
 import '/theme/app_theme.dart';
 import '/services/userStorageService.dart';
 import '/services/apiService.dart';
@@ -174,6 +177,76 @@ class _ProfileScreenState extends State<ProfileScreen> {
       return '€${value.toInt()}';
     }
     return '€${value.toStringAsFixed(2)}';
+  }
+
+  Future<void> _confirmDeleteAccount() async {
+    final l = AppStrings.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: Text(
+          l.deleteAccountConfirmTitle,
+          style: const TextStyle(fontWeight: FontWeight.w700),
+        ),
+        content: Text(l.deleteAccountConfirmMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l.cancel, style: const TextStyle(color: Colors.grey)),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.redAccent,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            ),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l.delete),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true || !mounted) return;
+
+    final rawId = _userData?['id'] ?? _userData?['customerId'];
+    final customerId = rawId is num
+        ? rawId.toInt()
+        : (rawId != null ? int.tryParse(rawId.toString()) : null);
+
+    if (customerId == null) return;
+
+    if (!mounted) return;
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => const Center(child: CircularProgressIndicator()),
+    );
+
+    try {
+      await ApiService().deleteAccount(customerId: customerId);
+      if (!mounted) return;
+      await context.read<LoginProvider>().logout();
+      if (!mounted) return;
+      Navigator.of(context, rootNavigator: true).pop(); // dismiss loading
+      if (!mounted) return;
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (_) => const LoginScreen()),
+        (route) => false,
+      );
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l.accountDeleted)),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      Navigator.of(context, rootNavigator: true).pop(); // dismiss loading
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error: ${e.toString()}')),
+      );
+    }
   }
 
   @override
@@ -562,6 +635,59 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ),
               ),
+
+              // ── Account Actions (Delete Account) ──────────────────────────
+              if (_userData != null) ...[
+                const SizedBox(height: 24),
+                _SectionLabel(l.accountActionsSection),
+                const SizedBox(height: 8),
+                Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 16),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(14),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.05),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: ListTile(
+                    leading: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: Colors.red.shade50,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.delete_forever_outlined,
+                        color: Colors.redAccent,
+                        size: 20,
+                      ),
+                    ),
+                    title: Text(
+                      l.deleteAccount,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.redAccent,
+                      ),
+                    ),
+                    subtitle: Text(
+                      l.deleteAccountSub,
+                      style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
+                    ),
+                    trailing: Icon(
+                      Icons.chevron_right,
+                      color: Colors.grey.shade400,
+                      size: 20,
+                    ),
+                    onTap: _confirmDeleteAccount,
+                  ),
+                ),
+              ],
 
               const SizedBox(height: 32),
             ],

@@ -276,6 +276,20 @@ class AppStrings {
   String get supportSuccess => _isHR
       ? 'Poruka podrške uspješno poslana'
       : 'Support message sent successfully';
+  bool get isHR => _isHR;
+  String get deleteAccount => _isHR ? 'Obriši račun' : 'Delete Account';
+  String get deleteAccountSub =>
+      _isHR ? 'Trajno izbrišite svoj račun i podatke' : 'Permanently delete your account and data';
+  String get deleteAccountConfirmTitle =>
+      _isHR ? 'Jeste li sigurni?' : 'Are you sure?';
+  String get deleteAccountConfirmMessage => _isHR
+      ? 'Ova radnja je trajna. Vaš profil, pretplate i povijest iskorištavanja bit će trajno izbrisani.'
+      : 'This action is permanent. Your profile, subscriptions, and redemption history will be permanently deleted.';
+  String get accountDeleted =>
+      _isHR ? 'Vaš račun je uspješno izbrisan.' : 'Your account has been deleted.';
+  String get accountActionsSection =>
+      _isHR ? 'OPCIJE RAČUNA' : 'ACCOUNT ACTIONS';
+  String get delete => _isHR ? 'Obriši' : 'Delete';
 
   // ── Offer Redemption ────────────────────────────────────────────────────────
   String get redeemingAt => _isHR ? 'Iskorištavanje ponude u' : 'Redeeming at';

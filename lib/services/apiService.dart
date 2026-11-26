@@ -108,6 +108,24 @@ class ApiService {
     throw ApiException(data['message']?.toString() ?? 'Failed to check email');
   }
 
+  Future<bool> deleteAccount({required int customerId}) async {
+    final response = await _Http.delete(Uri.parse('$_baseUrl/api/customers/$customerId'));
+    if (response.statusCode == 200 || response.statusCode == 204) {
+      return true;
+    }
+    try {
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+      throw ApiException(
+        data['error']?.toString() ??
+            data['message']?.toString() ??
+            'Failed to delete account',
+      );
+    } catch (e) {
+      if (e is ApiException) rethrow;
+      throw const ApiException('Failed to delete account');
+    }
+  }
+
   Future<Map<String, dynamic>> createSocialAccount({
     required String uid,
     required String email,
@@ -547,6 +565,15 @@ class _Http {
   static Future<http.Response> put(Uri url, {Map<String, String>? headers, Object? body, Encoding? encoding}) async {
     try {
       return await http.put(url, headers: headers, body: body, encoding: encoding);
+    } catch (e) {
+      _checkInternet(e);
+      rethrow;
+    }
+  }
+
+  static Future<http.Response> delete(Uri url, {Map<String, String>? headers, Object? body, Encoding? encoding}) async {
+    try {
+      return await http.delete(url, headers: headers, body: body, encoding: encoding);
     } catch (e) {
       _checkInternet(e);
       rethrow;
