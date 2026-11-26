@@ -9,6 +9,8 @@ import '/services/apiService.dart';
 import '/services/app_events.dart';
 import '/screens/subscription_screen.dart';
 import '/screens/onboarding_screen.dart';
+import '/screens/terms_screen.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '/l10n/app_strings.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -604,35 +606,93 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ],
                 ),
-                child: ListTile(
-                  leading: const Icon(
-                    Icons.help_outline,
-                    color: Apptheme.bluecolor,
-                    size: 22,
-                  ),
-                  title: Text(
-                    l.howItWorks,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black87,
+                child: Column(
+                  children: [
+                    ListTile(
+                      leading: const Icon(
+                        Icons.help_outline,
+                        color: Apptheme.bluecolor,
+                        size: 22,
+                      ),
+                      title: Text(
+                        l.howItWorks,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black87,
+                        ),
+                      ),
+                      subtitle: Text(
+                        l.howItWorksSub,
+                        style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
+                      ),
+                      trailing: Icon(
+                        Icons.chevron_right,
+                        color: Colors.grey.shade400,
+                        size: 20,
+                      ),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const OnboardingScreen(replay: true),
+                        ),
+                      ),
                     ),
-                  ),
-                  subtitle: Text(
-                    l.howItWorksSub,
-                    style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
-                  ),
-                  trailing: Icon(
-                    Icons.chevron_right,
-                    color: Colors.grey.shade400,
-                    size: 20,
-                  ),
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const OnboardingScreen(replay: true),
+                    Divider(height: 1, indent: 56, color: Colors.grey.shade100),
+                    ListTile(
+                      leading: const Icon(
+                        Icons.description_outlined,
+                        color: Apptheme.bluecolor,
+                        size: 22,
+                      ),
+                      title: Text(
+                        l.termsAndConditions,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black87,
+                        ),
+                      ),
+                      trailing: Icon(
+                        Icons.chevron_right,
+                        color: Colors.grey.shade400,
+                        size: 20,
+                      ),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const TermsScreen(),
+                        ),
+                      ),
                     ),
-                  ),
+                    Divider(height: 1, indent: 56, color: Colors.grey.shade100),
+                    ListTile(
+                      leading: const Icon(
+                        Icons.privacy_tip_outlined,
+                        color: Apptheme.bluecolor,
+                        size: 22,
+                      ),
+                      title: Text(
+                        l.privacyPolicy,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black87,
+                        ),
+                      ),
+                      trailing: Icon(
+                        Icons.chevron_right,
+                        color: Colors.grey.shade400,
+                        size: 20,
+                      ),
+                      onTap: () async {
+                        final uri = Uri.parse('https://uzivajlife.online/privacy');
+                        if (await canLaunchUrl(uri)) {
+                          await launchUrl(uri, mode: LaunchMode.externalApplication);
+                        }
+                      },
+                    ),
+                  ],
                 ),
               ),
 

@@ -10,6 +10,8 @@ import '/services/userStorageService.dart';
 import 'package:provider/provider.dart';
 import '/providers/locale_provider.dart';
 import '/utils/image_url.dart';
+import '/screens/terms_screen.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class SubscriptionScreen extends StatefulWidget {
   const SubscriptionScreen({super.key});
@@ -531,6 +533,43 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
           ),
+          const SizedBox(height: 14),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              GestureDetector(
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const TermsScreen()),
+                ),
+                child: const Text(
+                  'Terms & Conditions',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Apptheme.bluecolor,
+                    decoration: TextDecoration.underline,
+                  ),
+                ),
+              ),
+              const Text('  ·  ', style: TextStyle(color: Colors.grey)),
+              GestureDetector(
+                onTap: () async {
+                  final uri = Uri.parse('https://uzivajlife.online/privacy');
+                  if (await canLaunchUrl(uri)) {
+                    await launchUrl(uri, mode: LaunchMode.externalApplication);
+                  }
+                },
+                child: const Text(
+                  'Privacy Policy',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Apptheme.bluecolor,
+                    decoration: TextDecoration.underline,
+                  ),
+                ),
+              ),
+            ],
+          ),
 
           const SizedBox(height: 24),
 
@@ -600,6 +639,43 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             l.annualNoAutoRenewal,
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
+          ),
+          const SizedBox(height: 14),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              GestureDetector(
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const TermsScreen()),
+                ),
+                child: const Text(
+                  'Terms & Conditions',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Apptheme.bluecolor,
+                    decoration: TextDecoration.underline,
+                  ),
+                ),
+              ),
+              const Text('  ·  ', style: TextStyle(color: Colors.grey)),
+              GestureDetector(
+                onTap: () async {
+                  final uri = Uri.parse('https://uzivajlife.online/privacy');
+                  if (await canLaunchUrl(uri)) {
+                    await launchUrl(uri, mode: LaunchMode.externalApplication);
+                  }
+                },
+                child: const Text(
+                  'Privacy Policy',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Apptheme.bluecolor,
+                    decoration: TextDecoration.underline,
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),

@@ -16,6 +16,7 @@ import '/screens/merchant_detail_screen.dart';
 import '/screens/terms_screen.dart';
 import '/screens/redeem_history_screen.dart';
 import '/screens/subscription_screen.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '/l10n/app_strings.dart';
 import '/utils/image_url.dart';
 import '/widgets/support_sheet.dart';
@@ -992,6 +993,17 @@ class _HomeScreenState extends State<HomeScreen> {
                   icon: Icons.description_outlined,
                   label: l.termsAndConditions,
                   onTap: () => push(const TermsScreen()),
+                ),
+                _DrawerItem(
+                  icon: Icons.privacy_tip_outlined,
+                  label: l.privacyPolicy,
+                  onTap: () async {
+                    close();
+                    final uri = Uri.parse('https://uzivajlife.online/privacy');
+                    if (await canLaunchUrl(uri)) {
+                      await launchUrl(uri, mode: LaunchMode.externalApplication);
+                    }
+                  },
                 ),
                 _DrawerItem(
                   icon: Icons.support_agent_outlined,
