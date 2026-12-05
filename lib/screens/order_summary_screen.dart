@@ -302,6 +302,19 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
       throw const ApiException('Failed to receive Stripe client secret from server');
     }
 
+    // Always use the publishable key supplied by the backend so the app stays
+    // in sync with the server's Stripe mode (test/live) without a new app release.
+    final serverPublishableKey = (intentData['publishableKey'] as String?)?.trim();
+    if (serverPublishableKey == null || serverPublishableKey.isEmpty) {
+      throw const ApiException('Stripe publishable key is not configured on the server');
+    }
+    if (StripeConfig.activePublishableKey != serverPublishableKey) {
+      Stripe.publishableKey = serverPublishableKey;
+      await Stripe.instance.applySettings();
+      StripeConfig.activePublishableKey = serverPublishableKey;
+    }
+    final isTestMode = serverPublishableKey.startsWith('pk_test_');
+
     // 2. Initialize Payment Sheet with Google Pay
     await Stripe.instance.initPaymentSheet(
       paymentSheetParameters: SetupPaymentSheetParameters(
@@ -312,7 +325,7 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
         googlePay: PaymentSheetGooglePay(
           merchantCountryCode: 'HR',
           currencyCode: 'EUR',
-          testEnv: StripeConfig.isTestMode,
+          testEnv: isTestMode,
         ),
         style: ThemeMode.light,
         appearance: const PaymentSheetAppearance(
