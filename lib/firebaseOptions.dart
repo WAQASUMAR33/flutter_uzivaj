@@ -54,7 +54,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyAYv72aVNAV74kMFh4tb3SLZnkYJgZdQTQ',
-    appId: '1:995140505639:ios:f77d6209c0a69091977e02',
+    appId: '1:995140505639:ios:e7aba3eb4342525a977e02',
     messagingSenderId: '995140505639',
     projectId: 'rapidtechpro-6e103',
     storageBucket: 'rapidtechpro-6e103.firebasestorage.app',
